@@ -1,0 +1,26 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Java
+**/target/
+**/logs/
+*.log
+
+# Node
+**/node_modules/
+**/dist/
+
+# Local config
+**/application-local.yaml
+**/application-local.yml
+.env
+.env.*
+
+# Miniapp local config
+miniapp/project.private.config.json
+
+# OS
+.DS_Store
+Thumbs.db
