@@ -1,0 +1,63 @@
+<view class="page">
+  <view class="header-card">
+    <view class="title">健康记录</view>
+    <view class="subtitle">记录血压和血糖，帮助掌握健康变化</view>
+  </view>
+
+  <view class="tab-bar">
+    <view class="tab {{recordType === 'blood_pressure' ? 'active' : ''}}" data-type="blood_pressure" bindtap="switchType">血压</view>
+    <view class="tab {{recordType === 'blood_sugar' ? 'active' : ''}}" data-type="blood_sugar" bindtap="switchType">血糖</view>
+  </view>
+
+  <button class="create-btn" bindtap="openCreateDialog">新增记录</button>
+
+  <view wx:if="{{loading}}" class="state-text">加载中...</view>
+  <view wx:elif="{{list.length === 0}}" class="state-text">暂无健康记录</view>
+
+  <view wx:for="{{list}}" wx:key="id" class="record-card">
+    <view class="card-title">
+      {{recordType === 'blood_pressure' ? '血压记录' : '血糖记录'}}
+    </view>
+
+    <view class="card-value" wx:if="{{item.recordType === 'blood_pressure'}}">
+      {{item.systolicValue}} / {{item.diastolicValue}} {{item.unit || 'mmHg'}}
+    </view>
+
+    <view class="card-value" wx:elif="{{item.recordType === 'blood_sugar'}}">
+      {{item.singleValue}} {{item.unit || 'mmol/L'}}
+    </view>
+
+    <view class="card-time">记录时间：{{item.recordTime}}</view>
+    <view class="card-comment" wx:if="{{item.aiComment}}">AI 提示：{{item.aiComment}}</view>
+
+    <view class="card-actions">
+      <button size="mini" class="mini-btn danger" data-id="{{item.id}}" bindtap="handleDelete">删除</button>
+    </view>
+  </view>
+
+  <view wx:if="{{showDialog}}" class="dialog-mask">
+    <view class="dialog-card">
+      <view class="dialog-title">新增健康记录</view>
+
+      <picker mode="selector" range="{{typeOptions}}" range-key="label" bindchange="onTypeChange">
+        <view class="input-like">记录类型：{{form.recordTypeLabel || '请选择'}}</view>
+      </picker>
+
+      <view wx:if="{{form.recordType === 'blood_pressure'}}">
+        <input class="input" placeholder="请输入收缩压，例如 145" value="{{form.systolicValue}}" data-field="systolicValue" bindinput="onInput" />
+        <input class="input" placeholder="请输入舒张压，例如 95" value="{{form.diastolicValue}}" data-field="diastolicValue" bindinput="onInput" />
+      </view>
+
+      <view wx:else>
+        <input class="input" placeholder="请输入血糖值，例如 6.8" value="{{form.singleValue}}" data-field="singleValue" bindinput="onInput" />
+      </view>
+
+      <input class="input" placeholder="请输入记录时间，例如 2026-04-10 08:30:00" value="{{form.recordTime}}" data-field="recordTime" bindinput="onInput" />
+
+      <view class="dialog-actions">
+        <button class="cancel-btn" bindtap="closeDialog">取消</button>
+        <button class="confirm-btn" loading="{{submitLoading}}" bindtap="submitForm">保存</button>
+      </view>
+    </view>
+  </view>
+</view><view class="container">健康记录 页面骨架</view>

@@ -1,0 +1,152 @@
+.page {
+  min-height: 100vh;
+  background: #f7f8fa;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.hero-card,
+.summary-card,
+.quick-card,
+.guide-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.hero-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #222;
+  line-height: 1.5;
+}
+
+.hero-subtitle {
+  margin-top: 14rpx;
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.7;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 18rpx;
+}
+
+.state-text,
+.empty-inline {
+  text-align: center;
+  color: #888;
+  font-size: 28rpx;
+  padding: 24rpx 0;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.summary-item {
+  background: #f7f8fa;
+  border-radius: 20rpx;
+  padding: 24rpx;
+}
+
+.summary-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.summary-value {
+  margin-top: 12rpx;
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #1677ff;
+  line-height: 1.4;
+}
+
+.summary-value.small {
+  font-size: 26rpx;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.today-list {
+  margin-top: 22rpx;
+}
+
+.today-title {
+  font-size: 28rpx;
+  color: #444;
+  margin-bottom: 14rpx;
+}
+
+.today-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fafafa;
+  border-radius: 16rpx;
+  padding: 18rpx 20rpx;
+  margin-bottom: 12rpx;
+}
+
+.today-item-title {
+  font-size: 28rpx;
+  color: #222;
+  flex: 1;
+  margin-right: 12rpx;
+}
+
+.today-item-time {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+}
+
+.quick-item {
+  background: #f7f8fa;
+  border-radius: 20rpx;
+  padding: 28rpx 16rpx;
+  text-align: center;
+}
+
+.quick-item.emergency {
+  background: #fff1f0;
+}
+
+.quick-icon {
+  font-size: 52rpx;
+}
+
+.quick-text {
+  margin-top: 12rpx;
+  font-size: 30rpx;
+  color: #222;
+  font-weight: 600;
+}
+
+.guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.guide-item {
+  background: #f2f3f5;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+}

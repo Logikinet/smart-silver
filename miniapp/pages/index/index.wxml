@@ -1,0 +1,78 @@
+<view class="page">
+	<view class="hero-card">
+		<view class="hero-title">您好，欢迎使用智享银龄</view>
+		<view class="hero-subtitle">一句话就能完成提醒、健康记录、求助和陪伴对话</view>
+	</view>
+
+	<view class="summary-card">
+		<view class="section-title">今日概览</view>
+
+		<view wx:if="{{loading}}" class="state-text">加载中...</view>
+
+		<view wx:elif="{{summary}}">
+			<view class="summary-grid">
+				<view class="summary-item">
+					<view class="summary-label">今日提醒</view>
+					<view class="summary-value">{{summary.todayReminderCount || 0}}</view>
+				</view>
+
+				<view class="summary-item">
+					<view class="summary-label">下一次提醒</view>
+					<view class="summary-value small">
+						{{summary.nextReminderTime ? summary.nextReminderTime : '暂无'}}
+					</view>
+				</view>
+			</view>
+
+			<view class="today-list">
+				<view class="today-title">今日提醒列表</view>
+				<view wx:if="{{summary.todayReminders && summary.todayReminders.length > 0}}">
+					<view wx:for="{{summary.todayReminders}}" wx:key="id" class="today-item">
+						<view class="today-item-title">{{item.title}}</view>
+						<view class="today-item-time">{{item.remindTime}}</view>
+					</view>
+				</view>
+				<view wx:else class="empty-inline">今天还没有提醒</view>
+			</view>
+		</view>
+
+		<view wx:else class="state-text">暂无数据</view>
+	</view>
+
+	<view class="quick-card">
+		<view class="section-title">快捷入口</view>
+		<view class="quick-grid">
+			<view class="quick-item" bindtap="goChat">
+				<view class="quick-icon">💬</view>
+				<view class="quick-text">智能对话</view>
+			</view>
+			<view class="quick-item" bindtap="goHealth">
+				<view class="quick-icon">💗</view>
+				<view class="quick-text">健康记录</view>
+			</view>
+			<view class="quick-item" bindtap="goReminder">
+				<view class="quick-icon">⏰</view>
+				<view class="quick-text">今日提醒</view>
+			</view>
+			<view class="quick-item emergency" bindtap="goEmergency">
+				<view class="quick-icon">🚨</view>
+				<view class="quick-text">一键求助</view>
+			</view>
+		</view>
+	</view>
+
+	<view class="guide-card">
+		<view class="section-title">推荐试一句</view>
+		<view class="guide-list">
+			<view class="guide-item" data-text="每天晚上8点提醒我吃降压药" bindtap="goChatWithText">
+				每天晚上8点提醒我吃降压药
+			</view>
+			<view class="guide-item" data-text="我今天血压145/95" bindtap="goChatWithText">
+				我今天血压145/95
+			</view>
+			<view class="guide-item" data-text="帮我发起求助，我现在不舒服" bindtap="goChatWithText">
+				帮我发起求助，我现在不舒服
+			</view>
+		</view>
+	</view>
+</view>

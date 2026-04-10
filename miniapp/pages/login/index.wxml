@@ -1,0 +1,52 @@
+<view class="page">
+  <view class="login-card">
+    <view class="title">欢迎使用智享银龄</view>
+    <view class="subtitle">支持账号密码登录，也支持账号密码快速注册并自动登录</view>
+
+    <view class="mode-switch">
+      <view class="mode-item {{mode === 'login' ? 'active' : ''}}" data-mode="login" bindtap="switchMode">密码登录</view>
+      <view class="mode-item {{mode === 'register' ? 'active' : ''}}" data-mode="register" bindtap="switchMode">密码注册</view>
+    </view>
+
+    <input
+      class="input"
+      placeholder="请输入11位手机号"
+      type="number"
+      value="{{form.mobile}}"
+      data-field="mobile"
+      bindinput="onInput"
+    />
+
+    <input
+      class="input"
+      placeholder="请输入密码"
+      password="true"
+      value="{{form.password}}"
+      data-field="password"
+      bindinput="onInput"
+    />
+
+    <block wx:if="{{mode === 'register'}}">
+      <input
+        class="input"
+        placeholder="请再次输入密码"
+        password="true"
+        value="{{form.confirmPassword}}"
+        data-field="confirmPassword"
+        bindinput="onInput"
+      />
+    </block>
+
+    <button class="login-btn" loading="{{loading}}" bindtap="handleSubmit">
+      {{mode === 'login' ? '登录' : '注册并登录'}}
+    </button>
+
+    <view class="tips">
+      <view class="tips-title">说明</view>
+      <view class="tips-text">1. 密码登录：手机号 + 密码</view>
+      <view class="tips-text">2. 密码注册：首次注册后自动登录</view>
+      <view class="tips-text">3. 登录成功后自动保存 token 并跳转首页</view>
+    </view>
+  </view>
+</view>
+

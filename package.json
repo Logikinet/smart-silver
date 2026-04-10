@@ -1,0 +1,12 @@
+{
+  "name": "smart-silver-mvp",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Smart Silver MVP workspace scripts",
+  "scripts": {
+    "dev:server": "cd server && mvn -pl yudao-server -am spring-boot:run -DskipTests",
+    "dev:admin": "cd admin-web && corepack pnpm dev",
+    "build:admin": "cd admin-web && corepack pnpm build:prod",
+    "check:server": "cd server && mvn -pl yudao-server -am -DskipTests compile"
+  }
+}

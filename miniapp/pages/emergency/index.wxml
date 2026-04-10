@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="header-card">
+    <view class="title">一键求助</view>
+    <view class="subtitle">遇到紧急情况时，快速发出求助信息</view>
+  </view>
+
+  <view class="sos-card">
+    <view class="sos-tip">点击下方按钮，将立即发起求助</view>
+    <button class="sos-btn" loading="{{submitLoading}}" bindtap="handleSOS">SOS 紧急求助</button>
+  </view>
+
+  <view class="message-card">
+    <view class="section-title">补充说明</view>
+    <textarea
+      class="textarea"
+      placeholder="可选：输入您的不适情况，例如头晕、胸闷、摔倒等"
+      value="{{content}}"
+      bindinput="onInput"
+    />
+  </view>
+
+  <view class="latest-card">
+    <view class="section-title">最近一次求助状态</view>
+
+    <view wx:if="{{loading}}" class="state-text">加载中...</view>
+    <view wx:elif="{{!latestRecord}}" class="state-text">暂无求助记录</view>
+
+    <view wx:else class="record-box">
+      <view class="record-item">状态：{{latestRecord.status}}</view>
+      <view class="record-item">内容：{{latestRecord.content || '无'}}</view>
+      <view class="record-item">地址：{{latestRecord.address || '未获取'}}</view>
+      <view class="record-item">创建时间：{{latestRecord.createTime}}</view>
+      <view class="record-item" wx:if="{{latestRecord.handledTime}}">
+        处理时间：{{latestRecord.handledTime}}
+      </view>
+    </view>
+  </view>
+</view><view class="container">一键求助 页面骨架</view>

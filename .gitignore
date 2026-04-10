@@ -24,3 +24,8 @@ miniapp/project.private.config.json
 # OS
 .DS_Store
 Thumbs.db
+
+# keep env templates
+!.env.example
+!deploy/local.env.example
+
